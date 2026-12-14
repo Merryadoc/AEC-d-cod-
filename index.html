@@ -769,8 +769,16 @@ nav.main a.on{background:var(--chi);color:#fff}
 .ptinted h1{margin-top:10px}
 .ptinted .meslist li::marker{color:var(--pc)}
 .ptinted .mqc{color:var(--pt)}
-.ptinted .mq{border-left:0;position:relative;padding-left:18px}
-.ptinted .mq:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:999px;background:var(--pc)}
+.ptinted .mq{border-left:1px solid var(--line);padding:22px 24px}
+.ptinted .mqc:before{content:"";display:block;width:30px;height:4px;border-radius:999px;background:var(--pc);margin-bottom:10px}
+.ptinted .mqc{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+/* ---------- filets d'accent : à l'intérieur de la bulle, jamais sur le bord arrondi ---------- */
+.fcard,.frd,.mcard{border-left:1px solid var(--line) !important;position:relative;padding-top:22px}
+.fcard:before,.frd:before,.mcard:before{content:"";position:absolute;left:24px;top:16px;width:30px;height:4px;
+ border-radius:999px;background:var(--acc,var(--chi))}
+.fcard{padding-left:24px;padding-right:24px}
+.frd{padding-left:24px;padding-right:24px}
+.mcard{padding-left:24px;padding-right:24px}
 .ptinted .b-chi .bh{color:var(--pt)}
 .ptinted .b-chi .bh:before{background:var(--pc)}
 .chaplist{margin-top:26px}
@@ -3591,7 +3599,7 @@ var CFORDER=["arg","inst","prod","ene"];
 function compFind(id){for(var i=0;i<COMP.length;i++){if(COMP[i].id===id)return COMP[i];}return null;}
 function compCard(f){
  var fam=CFAM[f.fam];
- return '<a class="fcard" onclick="go(\'#/comprendre/'+f.id+'\')" style="border-left-color:'+fam[2]+'">'+
+ return '<a class="fcard" onclick="go(\'#/comprendre/'+f.id+'\')" style="--acc:'+fam[2]+'">'+
   '<div class="fcf" style="color:'+fam[2]+'">'+esc(fam[0])+'</div>'+
   '<div class="fct">'+esc(f.t)+'</div>'+
   '<div class="fcs">'+esc(f.sous)+'</div>'+
@@ -4073,7 +4081,7 @@ function pageRecues(){
 function pageFrise(){
  var cols={eco:'var(--c-eco)',trav:'var(--c-trav)',sante:'var(--c-sante)',ene:'var(--c-ene)',just:'var(--c-just)',inst:'var(--c-inst)',med:'var(--c-med)',soc:'var(--c-soc)',intl:'var(--c-intl)'};
  var rows=FRISE.map(function(f){
-  return '<div class="fr"><div class="fra">'+esc(f.a)+'</div><div class="frd" style="border-left-color:'+(cols[f.c]||'var(--mut)')+'"><div class="frt">'+esc(f.t)+'</div><div class="frx">'+P(f.d)+'</div>'+(f.n?'<a class="go" onclick="go(\'#/notion/'+f.n+'\')">\u2192 la notion</a>':'')+'</div></div>';}).join('');
+  return '<div class="fr"><div class="fra">'+esc(f.a)+'</div><div class="frd" style="--acc:'+(cols[f.c]||'var(--mut)')+'"><div class="frt">'+esc(f.t)+'</div><div class="frx">'+P(f.d)+'</div>'+(f.n?'<a class="go" onclick="go(\'#/notion/'+f.n+'\')">\u2192 la notion</a>':'')+'</div></div>';}).join('');
  return '<div class="wrap page"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> \u203a Rep\u00e8res l\u00e9gislatifs</div><h1>Rep\u00e8res l\u00e9gislatifs</h1><p class="lead">Ce que dit le droit aujourd\'hui r\u00e9sulte de d\u00e9cisions dat\u00e9es. Cette frise rassemble les textes et \u00e9v\u00e9nements auxquels le programme r\u00e9pond \u2014 pour les abroger, les prolonger ou les corriger.</p><div class="frise">'+rows+'</div></div>';
 }
 function pageProd(){
