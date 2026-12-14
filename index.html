@@ -763,6 +763,19 @@ nav.main a.on{background:var(--chi);color:#fff}
 .clegh{font-size:21px;margin:38px 0 0;color:var(--gc,var(--ink))}
 .clegh:before{content:"";display:block;width:34px;height:5px;border-radius:999px;background:var(--gc,var(--chi));margin-bottom:12px}
 .clegrid .cle .clev{color:var(--gc,var(--chi-s))}
+/* ---------- pages de partie et de section : la couleur de la partie ---------- */
+.ptinted .pen{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pt);margin-top:4px}
+.ptinted .pen:before{content:"";display:block;width:34px;height:5px;border-radius:999px;background:var(--pc);margin-bottom:12px}
+.ptinted h1{margin-top:10px}
+.ptinted .meslist li::marker{color:var(--pc)}
+.ptinted .mqc{color:var(--pt)}
+.ptinted .mq{border-left:0;position:relative;padding-left:18px}
+.ptinted .mq:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:999px;background:var(--pc)}
+.ptinted .b-chi .bh{color:var(--pt)}
+.ptinted .b-chi .bh:before{background:var(--pc)}
+.chaplist{margin-top:26px}
+.ptinted .mq ul li::marker{color:var(--pc)}
+.ptinted .mq a.go{text-decoration-color:var(--pc)}
 .top .wrap{min-height:62px;height:auto;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 nav.main a{font-size:11px;letter-spacing:.05em;padding:7px 10px}
 nav.main{flex-wrap:wrap}
@@ -3765,9 +3778,14 @@ var POLCOL=[['insoumise|avenir en commun|lfi|m\u00e9lenchon',1],['\u00e9cologist
  ['renaissance|attal',6],['horizons|philippe',7],['nouvelle \u00e9nergie|nouvelle energie|lisnard',8],
  ['retailleau|r\u00e9publicains|^lr\\b|lr ',9],['rassemblement|^rn\\b|le pen|bardella',10],
  ['reconqu\u00eate|reconquete|zemmour',11]];
-function partyCol(lab){var l=String(lab||'').toLowerCase();
- for(var i=0;i<POLCOL.length;i++){if(new RegExp(POLCOL[i][0]).test(l))return 'var(--pol'+POLCOL[i][1]+')';}
- return 'var(--mut)';}
+function partyRank(lab){var l=String(lab||'').toLowerCase();
+ for(var i=0;i<POLCOL.length;i++){if(new RegExp(POLCOL[i][0]).test(l))return POLCOL[i][1];}
+ return 99;}
+function partyCol(lab){var r=partyRank(lab);return r===99?'var(--mut)':'var(--pol'+r+')';}
+function partySort(list){return (list||[]).slice().sort(function(a,b){
+ var ra=partyRank(a[0]),rb=partyRank(b[0]);
+ if(ra!==rb)return ra-rb;
+ return String(a[0]).localeCompare(String(b[0]),'fr');});}
 var PCOL6=['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)'];
 var PTXT6=['var(--p1t)','var(--p2t)','var(--p3t)','var(--p4t)','var(--p5t)','var(--p6t)'];
 function pageProg(){
@@ -3795,9 +3813,11 @@ function pagePartie(pid){
  var i=PROG.map(function(x){return x.id;}).indexOf(pid);
  var pv=i>0?PROG[i-1]:null,nx=i<PROG.length-1?PROG[i+1]:null;
  var pager='<div class="pager">'+(pv?'<a onclick="go(\'#/prog/p/'+pv.id+'\')"><div class="dir">← Partie précédente</div><div class="nm">'+esc(pv.t)+'</div></a>':'<span></span>')+(nx?'<a class="nx" onclick="go(\'#/prog/p/'+nx.id+'\')"><div class="dir">Partie suivante →</div><div class="nm">'+esc(nx.t)+'</div></a>':'<span></span>')+'</div>';
- return '<div class="wrap page"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> › <a onclick="go(\'#/prog\')">Programme 2027</a> › Partie '+p.n+'</div>'+
- '<h1>Partie '+p.n+' · '+esc(p.t)+'</h1><p class="lead">'+esc(p.intro)+'</p>'+
- '<div class="block b-chi">'+body+'</div>'+pager+'</div>';
+ var pc='--pc:'+PCOL6[(p.n-1)%6]+';--pt:'+PTXT6[(p.n-1)%6];
+ return '<div class="wrap page ptinted" style="'+pc+'"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> › <a onclick="go(\'#/prog\')">Programme 2027</a> › Partie '+p.n+'</div>'+
+ '<div class="pen">Partie '+p.n+'</div>'+
+ '<h1>'+esc(p.t)+'</h1><p class="lead">'+esc(p.intro)+'</p>'+
+ '<div class="chaplist">'+body+'</div>'+pager+'</div>';
 }
 
 function pageSection(sid){
@@ -3808,7 +3828,7 @@ function pageSection(sid){
   '<ol class="meslist">'+x.mes.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ol></div>';
  var ctx='<div class="block b-ctx" style="margin-top:16px"><div class="bh">Pour comprendre</div><p>'+P(x.ctx)+'</p></div>';
  var aut='<div class="block b-opp" style="margin-top:16px"><div class="bh">Ce que proposent les autres partis</div>'+
-  x.autres.map(function(a){return '<div class="exi" style="--party:'+partyCol(a[0])+'"><div class="exh">'+esc(a[0])+'</div><div>'+P(a[1])+'</div></div>';}).join('')+'</div>';
+  partySort(x.autres).map(function(a){return '<div class="exi" style="--party:'+partyCol(a[0])+'"><div class="exh">'+esc(a[0])+'</div><div>'+P(a[1])+'</div></div>';}).join('')+'</div>';
  var cri='<div class="block b-man" style="margin-top:16px"><div class="bh">Ce qui peut aller à l\'encontre</div><ul>'+
   x.crit.map(function(k){return '<li>'+P(k)+'</li>';}).join('')+'</ul></div>';
  var dfs=(x.defs||[]).filter(function(k){return !!DEFS[k];});
@@ -3817,8 +3837,10 @@ function pageSection(sid){
  var notb=nts.length?('<div class="vizbox" style="margin-top:18px"><div class="vizt">Pour aller plus loin</div><div class="ngrid">'+nts.map(function(nid){var n=NOTIONS.filter(function(y){return y.id===nid;})[0];return '<a class="ncard" onclick="go(\'#/notion/'+n.id+'\')"><div class="nt">'+esc(n.t)+'</div></a>';}).join('')+'</div></div>'):'';
  var pv=r.i>0?r.f[r.i-1]:null,nx=r.i<r.f.length-1?r.f[r.i+1]:null;
  var pager='<div class="pager">'+(pv?'<a onclick="go(\'#/prog/s/'+pv.s.id+'\')"><div class="dir">← Section précédente</div><div class="nm">'+esc(pv.s.t)+'</div></a>':'<span></span>')+(nx?'<a class="nx" onclick="go(\'#/prog/s/'+nx.s.id+'\')"><div class="dir">Section suivante →</div><div class="nm">'+esc(nx.s.t)+'</div></a>':'<span></span>')+'</div>';
- return '<div class="wrap page"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> › <a onclick="go(\'#/prog\')">Programme 2027</a> › <a onclick="go(\'#/prog/p/'+p.id+'\')">Partie '+p.n+'</a> › Chapitre '+c.n+'</div>'+
- '<div class="ns">Partie '+p.n+' · '+esc(p.t)+' — Chapitre '+c.n+' · '+esc(c.t)+'</div>'+
+ var pc='--pc:'+PCOL6[(p.n-1)%6]+';--pt:'+PTXT6[(p.n-1)%6];
+ return '<div class="wrap page ptinted" style="'+pc+'"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> › <a onclick="go(\'#/prog\')">Programme 2027</a> › <a onclick="go(\'#/prog/p/'+p.id+'\')">Partie '+p.n+'</a> › Chapitre '+c.n+'</div>'+
+ '<div class="pen">Partie '+p.n+' · '+esc(p.t)+'</div>'+
+ '<div class="ns">Chapitre '+c.n+' · '+esc(c.t)+'</div>'+
  '<h1>'+esc(x.t)+'</h1>'+mes+ctx+aut+cri+defb+notb+pager+'</div>';
 }
 
