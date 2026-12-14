@@ -684,6 +684,97 @@ rect.sc-k0{fill:var(--wash);stroke:var(--mut)}
 .ha-l b{color:var(--man)}
 .ha-go{margin-top:12px;padding-top:10px;border-top:1px dotted var(--line2);font-size:13.5px}
 @media(max-width:620px){.ha-c{padding:13px 14px}.ha-ch h3{font-size:16px}.ha-r p{font-size:14.5px}}
+
+/* =======================================================================
+   Habillage 2027 — fond blanc cassé, violet d'ambiance, signaux francs.
+   Deux couleurs sources : fond #F6EDE2, accent #6B4FA8.
+   Tout le reste en découle ; demander une régénération pour en changer.
+   ======================================================================= */
+:root{
+ --paper:#F6EDE2; --card:#fcf9f5; --wash:#f3ebe1;
+ --ink:#222028; --ink2:#444146; --mut:#6a6667;
+ --line:#e3dace; --line2:#cdc3b6;
+ /* violet d'ambiance : marque, chiffres, repères — jamais un signal */
+ --chi:#6B4FA8; --chi-w:#e8e1f1; --chi-s:#614797;
+ /* signaux : teintes fixes, franches */
+ --chif:#186a38; --chif-w:#dde7d4; --chif-v:#1FA34D;
+ --opp:#1956b0;  --opp-w:#dde1ea;  --opp-v:#1E6FE8;
+ --man:#99470f;  --man-w:#f6ddc9;  --man-v:#F0690F;
+ /* six parties du programme */
+ --p1:#2c8342; --p1w:#dee3d2;
+ --p2:#B8880A; --p2w:#efe1c8;
+ --p3:#117A6D; --p3w:#dae1d7;
+ --p4:#5B6471; --p4w:#e3ded6;
+ --p5:#BE3A2B; --p5w:#f0d8cd;
+ --p6:#2A62C4; --p6w:#dddee3;
+ --p1t:#29733c; --p2t:#80600d; --p3t:#117569; --p4t:#5B6471; --p5t:#b5382a; --p6t:#2A62C4;
+ /* axe gauche-droite : rouge = extreme gauche, bleu = extreme droite */
+ --pol1:#b01f28; --pol2:#a22d33; --pol3:#943b3e; --pol4:#87494a; --pol5:#795755; --pol6:#66615c; --pol7:#5b5d6a; --pol8:#4b5575; --pol9:#3b4c7f; --pol10:#2b448a; --pol11:#1b3c94;
+ --mono:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ --read:72ch;
+}
+/* ---------- typographie : serif pour le corps, Inter pour les étiquettes ---------- */
+body{font-family:var(--serif);font-size:17.5px;line-height:1.72;color:var(--ink)}
+.kicker,.crumb,.nmeta,.bh,.pill,.stat span,.mi,.ei,.scl,.mcn,.ph b,.sctag,.vlab,.csrc{font-family:var(--mono)}
+nav.main a,.btn,.iconbtn,input,select,textarea{font-family:var(--mono)}
+.lead{font-size:20px;line-height:1.66;color:var(--ink2)}
+p,li{color:var(--ink2)}
+h1,h2,h3,h4{color:var(--ink)}
+/* ---------- en-tête : pilule posée, rien de tranchant ---------- */
+header.top{background:rgba(246,237,226,.90);border-bottom:1px solid var(--line)}
+nav.main{gap:3px;background:var(--card);border-radius:999px;padding:4px}
+nav.main a{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 13px;border-radius:999px}
+nav.main a:hover{background:var(--wash);color:var(--ink)}
+nav.main a.on{background:var(--chi);color:#fff}
+.btn,.iconbtn{border-radius:999px;border:1px solid var(--line2);background:var(--card)}
+/* ---------- rondeurs et air ---------- */
+.ncard,.gitem,.cle,.idee,.ent,.chap,.ej,.vizbox,.srcbox,.mq,.frd,.fcard,.mcard,.resume,.sres,.note,.mez,.ha-c,.pchip{
+ border-radius:20px}
+.ncard{border-left-width:1px;border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(40,30,20,.05)}
+.ncard:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(60,40,20,.45)}
+.cle{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.block{border-radius:20px;padding:24px 28px 26px;margin-top:26px;border-left:0 !important;line-height:1.72}
+.block>p,.block li{font-size:17px;line-height:1.72;color:var(--ink2)}
+.block .bh{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:13px;
+ display:flex;align-items:center;gap:9px}
+.block .bh:before{content:"";width:22px;height:4px;border-radius:999px;background:currentColor;flex:0 0 auto}
+/* ---------- cartes de partie : filet de couleur, plus de bordure gauche ---------- */
+.ej{border-left:1px solid var(--line) !important;padding:24px 26px;position:relative}
+.ej .en:before{content:"";display:block;width:34px;height:5px;border-radius:999px;background:var(--pc,var(--chi));margin-bottom:12px}
+.ej .en{color:var(--pt,var(--chi-s));font-weight:700;letter-spacing:.1em}
+.ej:hover{border-color:var(--pc,var(--line2)) !important;box-shadow:0 14px 30px -22px rgba(60,40,20,.45)}
+.pcard .pen{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pt,var(--chi-s))}
+.pcard .pen:before{content:"";display:block;width:34px;height:5px;border-radius:999px;background:var(--pc,var(--chi));margin-bottom:12px}
+.pcard .nt{margin-top:6px}
+.pcard:hover{border-color:var(--pc,var(--line2))}
+/* ---------- partis : couleur selon la place sur l'axe gauche-droite ---------- */
+.exi{position:relative;padding-left:16px}
+.exi:before{content:"";position:absolute;left:0;top:.42em;bottom:.3em;width:4px;border-radius:999px;background:var(--party,var(--line2))}
+.exi .exh{color:var(--party,var(--ink));font-weight:700}
+.pollegend{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:14px}
+.pl{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;font-weight:600;
+ letter-spacing:.05em;text-transform:uppercase;color:var(--party);background:var(--card);border-radius:999px;padding:5px 12px}
+.pl i{width:9px;height:9px;border-radius:999px;background:var(--party);flex:0 0 auto}
+.top .wrap{min-height:62px;height:auto;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+nav.main a{font-size:11px;letter-spacing:.05em;padding:7px 10px}
+nav.main{flex-wrap:wrap}
+/* ---------- le bloc du programme, puis les trois signaux ---------- */
+.b-chi{background:var(--chi-w)} .b-chi .bh{color:var(--chi-s)} .b-chi .bh:before{background:var(--chi)}
+.b-ctx{background:var(--chif-w)} .b-ctx .bh{color:var(--chif)} .b-ctx .bh:before{background:var(--chif-v)}
+.b-opp{background:var(--opp-w)}  .b-opp .bh{color:var(--opp)}   .b-opp .bh:before{background:var(--opp-v)}
+.b-man{background:var(--man-w)}  .b-man .bh{color:var(--man)}   .b-man .bh:before{background:var(--man-v)}
+.b-lien{background:var(--opp-w);border:0} .b-lien .bh{color:var(--opp)} .b-lien .bh:before{background:var(--opp-v)}
+.b-ex{background:var(--chif-w);border:0} .b-ex .bh{color:var(--chif)} .b-ex .bh:before{background:var(--chif-v)}
+.b-chi td,.b-chi tr{border-color:rgba(107,79,168,.20)}
+.b-chi td:first-child,.b-chi td.csrc{color:var(--mut)}
+/* ---------- repères violets ---------- */
+#bar{background:linear-gradient(90deg,var(--chi),var(--p6))}
+.stat b{color:var(--chi-s);font-weight:600}
+.hero .tag{border-radius:999px;border:1px solid var(--line2);color:var(--chi-s);background:var(--card)}
+.mez.open .mi{background:var(--chi);color:#fff}
+.cle .clev{color:var(--chi-s)}
+/* ---------- listes de mesures : puces rondes ---------- */
+.meslist li::marker,.block ul li::marker{color:var(--chi)}
 </style>
 </head>
 <body>
@@ -3661,17 +3752,27 @@ function progFlat(){var a=[];PROG.forEach(function(p){p.ch.forEach(function(c){c
 function progFind(id){var f=progFlat();for(var i=0;i<f.length;i++){if(f[i].s.id===id)return {i:i,f:f};}return null;}
 function progCount(){var n=0;progFlat().forEach(function(o){n+=o.s.mes.length+1;});return n;}
 
+var POLCOL=[['insoumise|avenir en commun|lfi|m\u00e9lenchon',1],['\u00e9cologistes|ecologistes|tondelier',2],
+ ['glucksmann',4],['vivre libre|^ps\\b|parti socialiste',3],['villepin|france humaniste',5],
+ ['renaissance|attal',6],['horizons|philippe',7],['nouvelle \u00e9nergie|nouvelle energie|lisnard',8],
+ ['retailleau|r\u00e9publicains|^lr\\b|lr ',9],['rassemblement|^rn\\b|le pen|bardella',10],
+ ['reconqu\u00eate|reconquete|zemmour',11]];
+function partyCol(lab){var l=String(lab||'').toLowerCase();
+ for(var i=0;i<POLCOL.length;i++){if(new RegExp(POLCOL[i][0]).test(l))return 'var(--pol'+POLCOL[i][1]+')';}
+ return 'var(--mut)';}
+var PCOL6=['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)'];
+var PTXT6=['var(--p1t)','var(--p2t)','var(--p3t)','var(--p4t)','var(--p5t)','var(--p6t)'];
 function pageProg(){
- var cards=PROG.map(function(p){
+ var cards=PROG.map(function(p,pi){
   var nc=p.ch.length,ns=0,nm=0;
   p.ch.forEach(function(c){ns+=c.s.length;c.s.forEach(function(x){nm+=x.mes.length+1;});});
-  return '<a class="ncard" onclick="go(\'#/prog/p/'+p.id+'\')"><div class="nt">Partie '+p.n+' · '+esc(p.t)+'</div><div class="ns">'+nc+' chapitres · '+ns+' sections · '+nm+' mesures</div></a>';
+  return '<a class="ncard pcard" style="--pc:'+PCOL6[pi%6]+';--pt:'+PTXT6[pi%6]+'" onclick="go(\'#/prog/p/'+p.id+'\')"><div class="pen">Partie '+p.n+'</div><div class="nt">'+esc(p.t)+'</div><div class="ns">'+nc+' chapitres · '+ns+' sections · '+nm+' mesures</div></a>';
  }).join('');
  var f=progFlat();
  return '<div class="wrap page"><div class="crumb"><a onclick="go(\'#/\')">Accueil</a> › Programme 2027</div>'+
  '<h1>Le programme, section par section</h1>'+
  '<p class="lead">L\'édition 2027 de L\'Avenir en commun compte 6 parties, 23 chapitres et '+f.length+' sections. Cette partie du dossier en suit exactement l\'architecture : pour chaque section, les mesures telles que le programme les énonce, puis ce que le dossier y ajoute — le contexte chiffré, les mesures correspondantes des autres partis, et ce qui peut aller à l\'encontre.</p>'+
- '<div class="block b-ctx"><div class="bh">Comment lire ces pages</div><p>Chaque section comporte quatre blocs. <b>Ce que propose le programme</b> reprend la mesure clé et les mesures de la section, énoncées de façon condensée. <b>Pour comprendre</b> donne les ordres de grandeur et l\'état des lieux, avec des chiffres sourcés. <b>Ce que proposent les autres</b> met la section en regard du RN, de Raphaël Glucksmann, des Républicains de Bruno Retailleau et du PS, quand une mesure correspondante existe — et le dit quand elle n\'existe pas. <b>Ce qui peut aller à l\'encontre</b> rassemble les objections de faisabilité, de droit, de coût ou d\'évaluation, quelle que soit leur origine politique.</p></div>'+
+ '<div class="block b-ctx"><div class="bh">Comment lire ces pages</div><p>Chaque section comporte quatre blocs. <b>Ce que propose le programme</b> reprend la mesure clé et les mesures de la section, énoncées de façon condensée. <b>Pour comprendre</b> donne les ordres de grandeur et l\'état des lieux, avec des chiffres sourcés. <b>Ce que proposent les autres</b> met la section en regard du RN, de Raphaël Glucksmann, des Républicains de Bruno Retailleau et du PS, quand une mesure correspondante existe — et le dit quand elle n\'existe pas. <b>Ce qui peut aller à l\'encontre</b> rassemble les objections de faisabilité, de droit, de coût ou d\'évaluation, quelle que soit leur origine politique.</p><p style="margin-top:14px">Les dix formations comparées sont teintées selon leur place sur l\'axe gauche-droite, du rouge à l\'extrême gauche au bleu à l\'extrême droite. Le dégradé encode l\'ordre, pas une distance mesurée.</p><div class="pollegend"><span class="pl" style="--party:var(--pol1)"><i></i>LFI</span><span class="pl" style="--party:var(--pol2)"><i></i>Écologistes</span><span class="pl" style="--party:var(--pol3)"><i></i>PS</span><span class="pl" style="--party:var(--pol4)"><i></i>Glucksmann</span><span class="pl" style="--party:var(--pol5)"><i></i>Villepin</span><span class="pl" style="--party:var(--pol6)"><i></i>Renaissance</span><span class="pl" style="--party:var(--pol7)"><i></i>Horizons</span><span class="pl" style="--party:var(--pol8)"><i></i>Nouvelle Énergie</span><span class="pl" style="--party:var(--pol9)"><i></i>LR</span><span class="pl" style="--party:var(--pol10)"><i></i>RN</span><span class="pl" style="--party:var(--pol11)"><i></i>Reconquête</span></div></div>'+
  '<div class="block b-man" style="margin-top:16px"><div class="bh">Où en sont les autres programmes</div><p><b>PS – Place publique.</b> Raphaël Glucksmann a été désigné candidat dès le premier tour de la primaire socialiste, le 11 octobre 2026, avec 66,17 % des voix pour 89,8 % de participation, devant Olivier Faure (14,46 %), Ségolène Royal (7,62 %), Emmanuel Maurel (5,92 %) et Jérôme Guedj (5,83 %). C\'est la première fois depuis 1969 que le PS soutient un candidat qui n\'est pas issu de ses rangs. Son programme paraît par volets : le premier, consacré au climat et à l\'énergie, a été présenté le 9 novembre 2026 ; un second, sur la biodiversité, l\'eau, l\'agriculture et la santé, est annoncé. Les pages qui suivent distinguent donc ses positions de candidat du projet « Vivre libre » adopté par le parti en avril 2026, les deux ne coïncidant pas toujours.</p><p><b>RN.</b> Le volet retraites du projet présidentiel a été présenté le 17 novembre 2026 par Marine Le Pen et Jordan Bardella : retour à 62 ans avec 42 annuités, 60 ans pour les carrières longues, et pilier de capitalisation obligatoire confié à la Caisse des dépôts. Il est repris dans les sections concernées et détaillé dans une notion dédiée. Le reste du programme n\'a pas encore été publié : les autres positions attribuées au RN viennent de son contre-budget du 6 octobre 2026, des déclarations de Jordan Bardella du 10 novembre 2026 et de son programme des législatives de 2024.</p><p><b>LR.</b> Bruno Retailleau n\'a pas publié de programme complet ; ses positions sont reconstituées à partir de déclarations et de votes, parfois anciens. Ces comparaisons sont à relire quand les textes paraîtront.</p></div>'+
  '<div class="ngrid" style="margin-top:18px">'+cards+'</div></div>';
 }
@@ -3699,7 +3800,7 @@ function pageSection(sid){
   '<ol class="meslist">'+x.mes.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ol></div>';
  var ctx='<div class="block b-ctx" style="margin-top:16px"><div class="bh">Pour comprendre</div><p>'+P(x.ctx)+'</p></div>';
  var aut='<div class="block b-opp" style="margin-top:16px"><div class="bh">Ce que proposent les autres partis</div>'+
-  x.autres.map(function(a){return '<div class="exi"><div class="exh">'+esc(a[0])+'</div><div>'+P(a[1])+'</div></div>';}).join('')+'</div>';
+  x.autres.map(function(a){return '<div class="exi" style="--party:'+partyCol(a[0])+'"><div class="exh">'+esc(a[0])+'</div><div>'+P(a[1])+'</div></div>';}).join('')+'</div>';
  var cri='<div class="block b-man" style="margin-top:16px"><div class="bh">Ce qui peut aller à l\'encontre</div><ul>'+
   x.crit.map(function(k){return '<li>'+P(k)+'</li>';}).join('')+'</ul></div>';
  var dfs=(x.defs||[]).filter(function(k){return !!DEFS[k];});
@@ -3767,9 +3868,9 @@ function setNav(active){
 
 /* ---------- accueil ---------- */
 function pageAccueil(){
- var PCOL=['var(--e1)','var(--e2)','var(--e3)','var(--e4)','var(--chi)','var(--opp)'];
+ var PCOL=['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)'];
  var cards=PROG.map(function(pp,pi){var ns=0,nm=0;pp.ch.forEach(function(c){ns+=c.s.length;c.s.forEach(function(x){nm+=x.mes.length+1;});});
-  return '<a class="ej" style="border-left-color:'+PCOL[pi%PCOL.length]+'" onclick="go(\'#/prog/p/'+pp.id+'\')"><div class="en">Partie '+pp.n+'</div><h3>'+esc(pp.t)+'</h3><p>'+esc((function(t){var f=t.split('. ')[0];return f.length>120?f.slice(0,117).replace(/[\s,;:]+$/,'')+'\u2026':f+'.';})(pp.intro))+'</p><div class="cn">'+pp.ch.length+' chapitres · '+ns+' sections · '+nm+' mesures</div></a>';}).join('');
+  return '<a class="ej" style="--pc:'+PCOL[pi%PCOL.length]+';--pt:'+PTXT6[pi%6]+'" onclick="go(\'#/prog/p/'+pp.id+'\')"><div class="en">Partie '+pp.n+'</div><h3>'+esc(pp.t)+'</h3><p>'+esc((function(t){var f=t.split('. ')[0];return f.length>120?f.slice(0,117).replace(/[\s,;:]+$/,'')+'\u2026':f+'.';})(pp.intro))+'</p><div class="cn">'+pp.ch.length+' chapitres · '+ns+' sections · '+nm+' mesures</div></a>';}).join('');
  var stats='<div class="statline">'+
   
   '<div class="stat"><b>'+progCount()+'</b><span>mesures du programme</span></div>'+
